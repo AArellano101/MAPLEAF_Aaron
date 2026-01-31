@@ -1,0 +1,198 @@
+# MAPLEAF v0.8.16
+# 04/10/2025 12:15:36
+# User: aaron
+# OS: Windows-10-10.0.26100-SP0
+# Using sim definition file: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Simulations\jake1.mapleaf
+
+---- Start Sim Definition File ----
+File: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Simulations\jake1.mapleaf
+SimControl.timeDiscretization: RK4
+SimControl.timeStep: 0.01
+SimControl.EndCondition: Apogee
+SimControl.loggingLevel: 2
+SimControl.RocketPlot: On
+SimControl.plot: FlightAnimation Thrust AngularVelocityZ
+Environment.ConstantMeanWind.velocity: ( 2 0 0 )
+Rocket.position: (0 0 0)
+Rocket.Sustainer.class: Stage
+Rocket.Sustainer.Nosecone.class: Nosecone
+Rocket.Sustainer.Nosecone.mass: 0.007506
+Rocket.Sustainer.Nosecone.position: (0 0 0)
+Rocket.Sustainer.Nosecone.cg: (0 0 -0.063527)
+Rocket.Sustainer.Nosecone.MOI: (4.662340917465653e-06 4.662340917465653e-06 9.44342735230976e-07)
+Rocket.Sustainer.Nosecone.baseDiameter: 0.029
+Rocket.Sustainer.Nosecone.aspectRatio: 3.448
+Rocket.Sustainer.Nosecone.shape: tangentOgive
+Rocket.Sustainer.Nosecone.surfaceRoughness: 0.000060
+Rocket.Sustainer.GeneralMass.class: Mass
+Rocket.Sustainer.GeneralMass.mass: 0.00952
+Rocket.Sustainer.GeneralMass.position: (0 0 -0.59)
+Rocket.Sustainer.GeneralMass.cg: (0 0 -0.035)
+Rocket.Sustainer.GeneralMass.MOI: (4.08e-06 4.08e-06 3.86e-07)
+Rocket.Sustainer.AltimeterMass.class: Mass
+Rocket.Sustainer.AltimeterMass.mass: 0.015
+Rocket.Sustainer.AltimeterMass.position: (0 0 -0.31)
+Rocket.Sustainer.AltimeterMass.cg: (0 0 0)
+Rocket.Sustainer.AltimeterMass.MOI: (0 0 0)
+Rocket.Sustainer.UpperBodyTube.class: Bodytube
+Rocket.Sustainer.UpperBodyTube.mass: 0.0531
+Rocket.Sustainer.UpperBodyTube.position: (0 0 -0.1)
+Rocket.Sustainer.UpperBodyTube.cg: (0 0 -0.28)
+Rocket.Sustainer.UpperBodyTube.MOI: (0.0017118892333333338 0.0017118892333333338 1.1837950000000002e-05)
+Rocket.Sustainer.UpperBodyTube.outerDiameter: 0.029
+Rocket.Sustainer.UpperBodyTube.length: 0.46
+Rocket.Sustainer.UpperBodyTube.surfaceRoughness: 0.000060
+Rocket.Sustainer.Motor.class: Motor
+Rocket.Sustainer.Motor.path: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Motors\C6-3.txt
+Rocket.Sustainer.TailFins.class: FinSet
+Rocket.Sustainer.TailFins.mass: 0.00245
+Rocket.Sustainer.TailFins.position: (0 0 -0.51)
+Rocket.Sustainer.TailFins.cg: (0 0 -0.024579)
+Rocket.Sustainer.TailFins.MOI: (4.1639e-07 4.1639e-07 2.151e-06)
+Rocket.Sustainer.TailFins.numFins: 3
+Rocket.Sustainer.TailFins.finCantAngle: 5
+Rocket.Sustainer.TailFins.sweepAngle: 14.7127
+Rocket.Sustainer.TailFins.rootChord: 0.05
+Rocket.Sustainer.TailFins.tipChord: 0.02967
+Rocket.Sustainer.TailFins.span: 0.0302
+Rocket.Sustainer.TailFins.thickness: 0.0001
+Rocket.Sustainer.TailFins.surfaceRoughness: 0.000060
+
+
+---- End Sim Definition File ----
+
+
+---- Start Default Value Dictionary ----
+{'Actuator.controller': 'TableInterpolating',
+ 'Actuator.responseModel': 'FirstOrder',
+ 'Actuator.responseTime': '0.1',
+ 'AeroDamping.xDampingCoeffs': '(0 0 0)',
+ 'AeroDamping.yDampingCoeffs': '(0 0 0)',
+ 'AeroDamping.zDampingCoeffs': '(0 0 0)',
+ 'AeroForce.Cd': '0',
+ 'AeroForce.Cl': '0',
+ 'AeroForce.Lref': '0',
+ 'AeroForce.momentCoeffs': '(0 0 0)',
+ 'BoatTail.shape': 'cone',
+ 'Environment.AtmosphericPropertiesModel': 'USStandardAtmosphere',
+ 'Environment.ConstantAtmosphere.density': '1.225',
+ 'Environment.ConstantAtmosphere.pressure': '101325',
+ 'Environment.ConstantAtmosphere.temp': '15',
+ 'Environment.ConstantAtmosphere.viscosity': '1.789e-5',
+ 'Environment.ConstantMeanWind.velocity': '(0 0 0)',
+ 'Environment.EarthModel': 'Flat',
+ 'Environment.Hellman.alphaCoeff': '0.1429',
+ 'Environment.Hellman.altitudeLimit': '1000',
+ 'Environment.LaunchSite.elevation': '0',
+ 'Environment.LaunchSite.latitude': '0',
+ 'Environment.LaunchSite.longitude': '0',
+ 'Environment.LaunchSite.railLength': '0',
+ 'Environment.MeanWindModel': 'Constant',
+ 'Environment.SampledGroundWindData.launchMonth': 'Yearly',
+ 'Environment.SampledRadioSondeData.launchMonth': 'Yearly',
+ 'Environment.TabulatedAtmosphere.filePath': 'MAPLEAF/ENV/US_STANDARD_ATMOSPHERE.txt',
+ 'Environment.TurbulenceModel': 'None',
+ 'Environment.turbulenceOffWhenUnderChute': 'True',
+ 'FinSet.LeadingEdge.shape': 'Round',
+ 'FinSet.TrailingEdge.shape': 'Tapered',
+ 'FinSet.finCantAngle': '0',
+ 'FinSet.firstFinAngle': '0',
+ 'FinSet.numFinSpanSlicesForIntegration': '10',
+ 'Mass.cg': '(0 0 0)',
+ 'MonteCarlo.output': 'landingLocations',
+ 'Motor.burnTimeAdjustFactor': '1.0',
+ 'Motor.impulseAdjustFactor': '1.0',
+ 'Nosecone.shape': 'tangentOgive',
+ 'Optimization.showConvergencePlot': 'True',
+ 'RecoverySystem.cg': '(0 0 0)',
+ 'Rocket.Aero.addZeroLengthBoatTailsToAccountForBaseDrag': 'true',
+ 'Rocket.Aero.fullyTurbulentBL': 'true',
+ 'Rocket.Aero.surfaceRoughness': '0.000005',
+ 'Rocket.ControlSystem.MomentController.Type': 'ScheduledGainPIDRocket',
+ 'Rocket.ControlSystem.desiredFlightDirection': '(0 0 1)',
+ 'Rocket.ControlSystem.updateRate': '0',
+ 'Rocket.HIL.imuBaudrate': '57600',
+ 'Rocket.HIL.imuComPort': 'COM15',
+ 'Rocket.HIL.posUpdateRate': '20',
+ 'Rocket.HIL.quatUpdateRate': '100',
+ 'Rocket.HIL.teensyBaudrate': '9600',
+ 'Rocket.HIL.teensyComPort': 'COM20',
+ 'Rocket.HIL.velUpdateRate': '20',
+ 'Rocket.angularVelocity': '(0 0 0)',
+ 'Rocket.initialDirection': '(0 0 1)',
+ 'Rocket.name': 'Rocket',
+ 'Rocket.position': '(0 0 10)',
+ 'Rocket.velocity': '(0 0 0)',
+ 'SimControl.EndCondition': 'Altitude',
+ 'SimControl.EndConditionValue': '-1',
+ 'SimControl.RocketPlot': 'Off',
+ 'SimControl.StageDropPaths.compute': 'true',
+ 'SimControl.StageDropPaths.endCondition': 'Altitude',
+ 'SimControl.StageDropPaths.endConditionValue': '0',
+ 'SimControl.TimeStepAdaptation.Elementary.safetyFactor': '0.9',
+ 'SimControl.TimeStepAdaptation.PID.coefficients': '-0.01 -0.001 0',
+ 'SimControl.TimeStepAdaptation.controller': 'PID',
+ 'SimControl.TimeStepAdaptation.eventTimingAccuracy': '0.001',
+ 'SimControl.TimeStepAdaptation.maxFactor': '1.5',
+ 'SimControl.TimeStepAdaptation.maxTimeStep': '30',
+ 'SimControl.TimeStepAdaptation.minFactor': '0.3',
+ 'SimControl.TimeStepAdaptation.minTimeStep': '0.0001',
+ 'SimControl.TimeStepAdaptation.targetError': '0.001',
+ 'SimControl.loggingLevel': '2',
+ 'SimControl.plot': 'Position FlightAnimation',
+ 'SimControl.timeDiscretization': 'RK45Adaptive',
+ 'SimControl.timeStep': '0.01',
+ 'Stage.position': '(0 0 0)',
+ 'Stage.separationDelay': '0',
+ 'Stage.separationTriggerType': 'None',
+ 'Stage.separationTriggerValue': '0',
+ 'Stage.stageNumber': '0',
+ 'TabulatedAeroForce.Lref': '0',
+ 'testDefaultValue2': 'jkl;',
+ 'testValue.testDefaultValue1': 'asdf'}
+---- End Default Value Dictionary ----
+
+Starting Simulation:
+Time(s) Altitude(m,ASL)
+0.0000   -0.39061
+ERROR: Simulation Crashed, Aborting
+Attempting to save log files and show plots
+
+Warning: The following default values were used in this simulation:
+Environment.AtmosphericPropertiesModel:      USStandardAtmosphere
+Environment.EarthModel:                      Flat
+Environment.LaunchSite.elevation:            0
+Environment.LaunchSite.latitude:             0
+Environment.LaunchSite.longitude:            0
+Environment.LaunchSite.railLength:           0
+Environment.MeanWindModel:                   Constant
+Environment.TurbulenceModel:                 None
+Environment.turbulenceOffWhenUnderChute:     True
+FinSet.LeadingEdge.shape:                    Round
+FinSet.TrailingEdge.shape:                   Tapered
+FinSet.firstFinAngle:                        0
+FinSet.numFinSpanSlicesForIntegration:       10
+Motor.burnTimeAdjustFactor:                  1.0
+Motor.impulseAdjustFactor:                   1.0
+Rocket.Aero.addZeroLengthBoatTailsToAccountForBaseDrag:true
+Rocket.Aero.fullyTurbulentBL:                true
+Rocket.Aero.surfaceRoughness:                0.000005
+Rocket.ControlSystem.MomentController.Type:  ScheduledGainPIDRocket
+Rocket.angularVelocity:                      (0 0 0)
+Rocket.initialDirection:                     (0 0 1)
+Rocket.name:                                 Rocket
+Rocket.velocity:                             (0 0 0)
+SimControl.EndConditionValue:                -1
+SimControl.StageDropPaths.compute:           true
+SimControl.TimeStepAdaptation.eventTimingAccuracy:0.001
+Stage.position:                              (0 0 0)
+Stage.separationDelay:                       0
+Stage.separationTriggerType:                 None
+Stage.separationTriggerValue:                0
+Stage.stageNumber:                           0
+
+If this was not intended, override the default values by adding the above information to your simulation definition file.
+
+Writing log file: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Simulations\jake1_Run1\Sustainer_timeStepLog.csv
+Writing log file: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Simulations\jake1_Run1\Sustainer_derivativeEvaluationLog.csv
+Writing log file: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Simulations\jake1_Run1\consoleOutput.txt

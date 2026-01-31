@@ -1,0 +1,704 @@
+# MAPLEAF v0.8.16
+# 06/11/2025 13:08:04
+# User: aaron
+# OS: Windows-10-10.0.26100-SP0
+# Using sim definition file: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Simulations\aneesh1.mapleaf
+
+---- Start Sim Definition File ----
+File: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Simulations\aneesh1.mapleaf
+SimControl.timeDiscretization: RK45Adaptive
+SimControl.timeStep: 0.01
+SimControl.EndCondition: Apogee
+SimControl.loggingLevel: 2
+SimControl.RocketPlot: On
+SimControl.plot: FlightAnimation
+Environment.ConstantMeanWind.velocity: ( 3 0 0 )
+Environment.LaunchSite.elevation: 890
+Environment.LaunchSite.railLength: 12.192
+Environment.LaunchSite.EarthModel: Flat
+Environment.LaunchSite.AtmosphericPropertiesModel: USStandardAtmosphere
+Environment.TurbulenceModel: PinkNoise3D
+Environment.turbulenceOffWhenUnderChute: False
+Environment.PinkNoiseModel.turbulenceIntensity: 5
+Environment.PinkNoiseModel.velocityStdDeviation: 5
+Environment.PinkNoiseModel.randomSeed1: 63583
+Environment.PinkNoiseModel.randomSeed2: 63583
+Environment.PinkNoiseModel.randomSeed3: 63583
+Environment.MeanWindModel: Constant
+Environment.SampledRadioSondeData.launchMonth: Aug
+Environment.SampledRadioSondeData.locationsToSample: Edmonton 1
+Environment.SampledRadioSondeData.locationASLAltitudes: 710 638
+Environment.SampledRadioSondeData.randomSeed: 228010
+Rocket.name: Ouroboros
+Rocket.rotationAxis: (0 1 0)
+Rocket.rotationAngle: 2
+Rocket.position: (0 0 3)
+Rocket.velocity: (0 0 0)
+Rocket.angularVelocity: (0 0 0)
+Rocket.Aero.addZeroLengthBoatTailsToAccountForBaseDrag: true
+Rocket.Aero.fullyTurbulentBL: true
+Rocket.FirstStage.class: Stage
+Rocket.FirstStage.stageNumber: 1
+Rocket.FirstStage.position: (0 0 0)
+Rocket.FirstStage.NoseConeShell.class: Nosecone
+Rocket.FirstStage.NoseConeShell.mass: 1.75
+Rocket.FirstStage.NoseConeShell.baseDiameter: 0.168
+Rocket.FirstStage.NoseConeShell.position: (0 0 0)
+Rocket.FirstStage.NoseConeShell.cg: (0 0 -0.03)
+Rocket.FirstStage.NoseConeShell.aspectRatio: 2.70836571429
+Rocket.FirstStage.NoseConeShell.shape: tangentOgive
+Rocket.FirstStage.NoseConeShell.surfaceRoughness: 0.000007
+Rocket.FirstStage.NoseConeTube.class: Bodytube
+Rocket.FirstStage.NoseConeTube.mass: 0.8
+Rocket.FirstStage.NoseConeTube.length: 0.238
+Rocket.FirstStage.NoseConeTube.position: (0 0 -0.455)
+Rocket.FirstStage.NoseConeTube.cg: (0 0 -0.1)
+Rocket.FirstStage.NoseConeTube.outerDiameter: 0.168
+Rocket.FirstStage.NoseConeTube.surfaceRoughness: 0.000007
+Rocket.FirstStage.intermediateTube.class: Bodytube
+Rocket.FirstStage.intermediateTube.mass: 1
+Rocket.FirstStage.intermediateTube.outerDiameter: 0.168
+Rocket.FirstStage.intermediateTube.position: (0 0 -0.693)
+Rocket.FirstStage.intermediateTube.cg: (0 0 -0.1857)
+Rocket.FirstStage.intermediateTube.surfaceRoughness: 0.000007
+Rocket.FirstStage.intermediateTube.length: 0.3747
+Rocket.FirstStage.RecoveryTube.class: Bodytube
+Rocket.FirstStage.RecoveryTube.mass: 1
+Rocket.FirstStage.RecoveryTube.outerDiameter: 0.168
+Rocket.FirstStage.RecoveryTube.position: (0 0 -1.0677)
+Rocket.FirstStage.RecoveryTube.cg: (0 0 -0.3)
+Rocket.FirstStage.RecoveryTube.surfaceRoughness: 0.000007
+Rocket.FirstStage.RecoveryTube.length: 0.6096
+Rocket.FirstStage.RecoverySystem.class: RecoverySystem
+Rocket.FirstStage.RecoverySystem.mass: 4
+Rocket.FirstStage.RecoverySystem.position: (0 0 -0.8509)
+Rocket.FirstStage.RecoverySystem.cg: (0 0 -0.065)
+Rocket.FirstStage.RecoverySystem.numStages: 2
+Rocket.FirstStage.RecoverySystem.stage1Trigger: Apogee
+Rocket.FirstStage.RecoverySystem.stage1ChuteArea: 4.67
+Rocket.FirstStage.RecoverySystem.stage1Cd: 1.5
+Rocket.FirstStage.RecoverySystem.stage1DelayTime: 0.1
+Rocket.FirstStage.RecoverySystem.stage2Trigger: Altitude
+Rocket.FirstStage.RecoverySystem.stage2TriggerValue: 1307.2
+Rocket.FirstStage.RecoverySystem.stage2ChuteArea: 23.64
+Rocket.FirstStage.RecoverySystem.stage2Cd: 1.5
+Rocket.FirstStage.RecoverySystem.stage2DelayTime: 0.1
+Rocket.FirstStage.AvionicsTube.class: Bodytube
+Rocket.FirstStage.AvionicsTube.mass: 1.5
+Rocket.FirstStage.AvionicsTube.outerDiameter: 0.168
+Rocket.FirstStage.AvionicsTube.position: (0 0 -1.6773)
+Rocket.FirstStage.AvionicsTube.cg: (0 0 -0.26)
+Rocket.FirstStage.AvionicsTube.surfaceRoughness: 0.000007
+Rocket.FirstStage.AvionicsTube.length: 0.58
+Rocket.FirstStage.AvionicsBay.class: Mass
+Rocket.FirstStage.AvionicsBay.mass: 3
+Rocket.FirstStage.AvionicsBay.position: (0 0 -2)
+Rocket.FirstStage.AvionicsBay.cg: (0 0 0)
+Rocket.FirstStage.AvionicsBay.MOI: (0.0118241136 0.0118241136 0.007016506973)
+Rocket.FirstStage.Payload.class: Mass
+Rocket.FirstStage.Payload.mass: 2
+Rocket.FirstStage.Payload.position: (0 0 -0.85)
+Rocket.FirstStage.Payload.cg: (0 0 -0.1)
+Rocket.FirstStage.Payload.MOI: (0.00035239 0.00191101 0.00222428)
+Rocket.FirstStage.Ballast.class: Mass
+Rocket.FirstStage.Ballast.mass: 2
+Rocket.FirstStage.Ballast.position: (0 0 -0.85)
+Rocket.FirstStage.Ballast.cg: (0 0 -0.1)
+Rocket.FirstStage.Ballast.MOI: (0.00045239 0.00291101 0.00322428)
+Rocket.FirstStage.UpperCasing.class: Bodytube
+Rocket.FirstStage.UpperCasing.mass: 0.6
+Rocket.FirstStage.UpperCasing.outerDiameter: 0.168
+Rocket.FirstStage.UpperCasing.position: (0 0 -2.2573)
+Rocket.FirstStage.UpperCasing.cg: (0 0 -0.03)
+Rocket.FirstStage.UpperCasing.surfaceRoughness: 0.000007
+Rocket.FirstStage.UpperCasing.length: 0.05715
+Rocket.FirstStage.PVTube.class: Bodytube
+Rocket.FirstStage.PVTube.mass: 9
+Rocket.FirstStage.PVTube.outerDiameter: 0.168
+Rocket.FirstStage.PVTube.position: (0 0 -2.31445)
+Rocket.FirstStage.PVTube.cg: (0 0 -0.23115)
+Rocket.FirstStage.PVTube.surfaceRoughness: 0.000143
+Rocket.FirstStage.PVTube.length: 2.06
+Rocket.FirstStage.Fins.class: FinSet
+Rocket.FirstStage.Fins.mass: 1.4
+Rocket.FirstStage.Fins.position: (0 0 -3.535528088)
+Rocket.FirstStage.Fins.cg: (0 0 -0.075)
+Rocket.FirstStage.Fins.numFins: 3
+Rocket.FirstStage.Fins.finCantAngle: 0
+Rocket.FirstStage.Fins.firstFinAngle: 0
+Rocket.FirstStage.Fins.sweepAngle: 40.7
+Rocket.FirstStage.Fins.rootChord: 0.36
+Rocket.FirstStage.Fins.tipChord: 0.119
+Rocket.FirstStage.Fins.span: 0.14
+Rocket.FirstStage.Fins.thickness: 0.009906
+Rocket.FirstStage.Fins.surfaceRoughness: 0.000007
+Rocket.FirstStage.Fins.LeadingEdge.shape: Round
+Rocket.FirstStage.Fins.LeadingEdge.radius: 0.00211
+Rocket.FirstStage.Fins.TrailingEdge.shape: Round
+Rocket.FirstStage.Fins.TrailingEdge.radius: 0.00211
+Rocket.FirstStage.FinCan.class: Bodytube
+Rocket.FirstStage.FinCan.mass: 1.5
+Rocket.FirstStage.FinCan.outerDiameter: 0.168
+Rocket.FirstStage.FinCan.position: (0 0 -3.107222888)
+Rocket.FirstStage.FinCan.cg: (0 0 -0.375)
+Rocket.FirstStage.FinCan.surfaceRoughness: 0.000007
+Rocket.FirstStage.FinCan.length: 0.868
+Rocket.FirstStage.MotorAssembly.class: Mass
+Rocket.FirstStage.MotorAssembly.mass: 3
+Rocket.FirstStage.MotorAssembly.position: (0 0 -4.0254228)
+Rocket.FirstStage.MotorAssembly.cg: (0 0 0)
+Rocket.FirstStage.MotorAssembly.MOI: (0.02000356 0.1329268 0.1329268)
+Rocket.FirstStage.Motor.class: Motor
+Rocket.FirstStage.Motor.path: C:\Users\aaron\soar_oct29\WizgodMotor2P8kN4sb.txt
+
+
+---- End Sim Definition File ----
+
+
+---- Start Default Value Dictionary ----
+{'Actuator.controller': 'TableInterpolating',
+ 'Actuator.responseModel': 'FirstOrder',
+ 'Actuator.responseTime': '0.1',
+ 'AeroDamping.xDampingCoeffs': '(0 0 0)',
+ 'AeroDamping.yDampingCoeffs': '(0 0 0)',
+ 'AeroDamping.zDampingCoeffs': '(0 0 0)',
+ 'AeroForce.Cd': '0',
+ 'AeroForce.Cl': '0',
+ 'AeroForce.Lref': '0',
+ 'AeroForce.momentCoeffs': '(0 0 0)',
+ 'BoatTail.shape': 'cone',
+ 'Environment.AtmosphericPropertiesModel': 'USStandardAtmosphere',
+ 'Environment.ConstantAtmosphere.density': '1.225',
+ 'Environment.ConstantAtmosphere.pressure': '101325',
+ 'Environment.ConstantAtmosphere.temp': '15',
+ 'Environment.ConstantAtmosphere.viscosity': '1.789e-5',
+ 'Environment.ConstantMeanWind.velocity': '(0 0 0)',
+ 'Environment.EarthModel': 'Flat',
+ 'Environment.Hellman.alphaCoeff': '0.1429',
+ 'Environment.Hellman.altitudeLimit': '1000',
+ 'Environment.LaunchSite.elevation': '0',
+ 'Environment.LaunchSite.latitude': '0',
+ 'Environment.LaunchSite.longitude': '0',
+ 'Environment.LaunchSite.railLength': '0',
+ 'Environment.MeanWindModel': 'Constant',
+ 'Environment.SampledGroundWindData.launchMonth': 'Yearly',
+ 'Environment.SampledRadioSondeData.launchMonth': 'Yearly',
+ 'Environment.TabulatedAtmosphere.filePath': 'MAPLEAF/ENV/US_STANDARD_ATMOSPHERE.txt',
+ 'Environment.TurbulenceModel': 'None',
+ 'Environment.turbulenceOffWhenUnderChute': 'True',
+ 'FinSet.LeadingEdge.shape': 'Round',
+ 'FinSet.TrailingEdge.shape': 'Tapered',
+ 'FinSet.finCantAngle': '0',
+ 'FinSet.firstFinAngle': '0',
+ 'FinSet.numFinSpanSlicesForIntegration': '10',
+ 'Mass.cg': '(0 0 0)',
+ 'MonteCarlo.output': 'landingLocations',
+ 'Motor.burnTimeAdjustFactor': '1.0',
+ 'Motor.impulseAdjustFactor': '1.0',
+ 'Nosecone.shape': 'tangentOgive',
+ 'Optimization.showConvergencePlot': 'True',
+ 'RecoverySystem.cg': '(0 0 0)',
+ 'Rocket.Aero.addZeroLengthBoatTailsToAccountForBaseDrag': 'true',
+ 'Rocket.Aero.fullyTurbulentBL': 'true',
+ 'Rocket.Aero.surfaceRoughness': '0.000005',
+ 'Rocket.ControlSystem.MomentController.Type': 'ScheduledGainPIDRocket',
+ 'Rocket.ControlSystem.desiredFlightDirection': '(0 0 1)',
+ 'Rocket.ControlSystem.updateRate': '0',
+ 'Rocket.HIL.imuBaudrate': '57600',
+ 'Rocket.HIL.imuComPort': 'COM15',
+ 'Rocket.HIL.posUpdateRate': '20',
+ 'Rocket.HIL.quatUpdateRate': '100',
+ 'Rocket.HIL.teensyBaudrate': '9600',
+ 'Rocket.HIL.teensyComPort': 'COM20',
+ 'Rocket.HIL.velUpdateRate': '20',
+ 'Rocket.angularVelocity': '(0 0 0)',
+ 'Rocket.initialDirection': '(0 0 1)',
+ 'Rocket.name': 'Rocket',
+ 'Rocket.position': '(0 0 10)',
+ 'Rocket.velocity': '(0 0 0)',
+ 'SimControl.EndCondition': 'Altitude',
+ 'SimControl.EndConditionValue': '-1',
+ 'SimControl.RocketPlot': 'Off',
+ 'SimControl.StageDropPaths.compute': 'true',
+ 'SimControl.StageDropPaths.endCondition': 'Altitude',
+ 'SimControl.StageDropPaths.endConditionValue': '0',
+ 'SimControl.TimeStepAdaptation.Elementary.safetyFactor': '0.9',
+ 'SimControl.TimeStepAdaptation.PID.coefficients': '-0.01 -0.001 0',
+ 'SimControl.TimeStepAdaptation.controller': 'PID',
+ 'SimControl.TimeStepAdaptation.eventTimingAccuracy': '0.001',
+ 'SimControl.TimeStepAdaptation.maxFactor': '1.5',
+ 'SimControl.TimeStepAdaptation.maxTimeStep': '30',
+ 'SimControl.TimeStepAdaptation.minFactor': '0.3',
+ 'SimControl.TimeStepAdaptation.minTimeStep': '0.0001',
+ 'SimControl.TimeStepAdaptation.targetError': '0.001',
+ 'SimControl.loggingLevel': '2',
+ 'SimControl.plot': 'Position FlightAnimation',
+ 'SimControl.timeDiscretization': 'RK45Adaptive',
+ 'SimControl.timeStep': '0.01',
+ 'Stage.position': '(0 0 0)',
+ 'Stage.separationDelay': '0',
+ 'Stage.separationTriggerType': 'None',
+ 'Stage.separationTriggerValue': '0',
+ 'Stage.stageNumber': '0',
+ 'TabulatedAeroForce.Lref': '0',
+ 'testDefaultValue2': 'jkl;',
+ 'testValue.testDefaultValue1': 'asdf'}
+---- End Default Value Dictionary ----
+
+Starting Simulation:
+Time(s) Altitude(m,ASL)
+0.0000   893.00000
+0.0100   893.00019
+0.0201   893.00000
+0.0303   893.00002
+0.0406   893.00000
+0.0510   893.00016
+0.0615   893.00002
+0.0721   893.00000
+0.0828   893.00117
+0.0936   893.00385
+0.1045   893.00882
+0.1155   893.01713
+0.1266   893.02991
+0.1379   893.04819
+0.1492   893.07274
+0.1607   893.10421
+0.1723   893.14337
+0.1839   893.19088
+0.1957   893.24710
+0.2077   893.31239
+0.2197   893.38737
+0.2318   893.47267
+0.2441   893.56863
+0.2565   893.67546
+0.2690   893.79359
+0.2816   893.92371
+0.2944   894.06636
+0.3073   894.22184
+0.3203   894.39053
+0.3334   894.57291
+0.3467   894.76908
+0.3601   894.97945
+0.3736   895.20458
+0.3873   895.44498
+0.4011   895.70102
+0.4150   895.97334
+0.4291   896.26246
+0.4434   896.56888
+0.4577   896.89316
+0.4723   897.23539
+0.4869   897.59625
+0.5017   897.97653
+0.5167   898.37596
+0.5317   898.79478
+0.5470   899.23429
+0.5623   899.69514
+0.5779   900.17767
+0.5936   900.68190
+0.6094   901.20894
+0.6254   901.75821
+0.6415   902.33033
+0.6578   902.92634
+0.6742   903.54669
+0.6908   904.19212
+0.7076   904.86353
+Launch rail cleared
+0.7245   905.56098
+0.7416   906.28395
+0.7588   907.03312
+0.7762   907.80982
+0.7937   908.61353
+0.8114   909.44553
+0.8293   910.30690
+0.8474   911.19854
+0.8657   912.12109
+0.8842   913.07564
+0.9028   914.06252
+0.9217   915.08266
+0.9407   916.13659
+0.9599   917.22626
+0.9793   918.35293
+0.9990   919.51741
+1.0189   920.72058
+1.0389   921.96334
+1.0592   923.24687
+1.0797   924.57104
+1.1004   925.93807
+1.1212   927.34600
+1.1423   928.79934
+1.1637   930.29929
+1.1852   931.84702
+1.2070   933.44170
+1.2289   935.08225
+1.2511   936.77326
+1.2735   938.51265
+1.2961   940.30442
+1.3190   942.15088
+1.3421   944.05038
+1.3654   946.00682
+1.3890   948.01853
+1.4127   950.08494
+1.4367   952.20801
+1.4610   954.38907
+1.4854   956.62637
+1.5101   958.92681
+1.5351   961.29024
+1.5603   963.72042
+1.5857   966.21733
+1.6114   968.77995
+1.6373   971.41497
+1.6635   974.11873
+1.6899   976.89732
+1.7166   979.74944
+1.7436   982.67351
+1.7709   985.67287
+1.7984   988.75013
+1.8262   991.90224
+1.8543   995.13600
+1.8826   998.45557
+1.9112   1001.86179
+1.9401   1005.35233
+1.9693   1008.93307
+1.9988   1012.60150
+2.0285   1016.35792
+2.0586   1020.20836
+2.0889   1024.14734
+2.1195   1028.18368
+2.1503   1032.31853
+2.1815   1036.56319
+2.2130   1040.91938
+2.2448   1045.38996
+2.2769   1049.97412
+2.3094   1054.67718
+2.3421   1059.48608
+2.3752   1064.41621
+2.4085   1069.46158
+2.4422   1074.62730
+2.4762   1079.91926
+2.5106   1085.32993
+2.5449   1090.81919
+2.5795   1096.42922
+2.6144   1102.16461
+2.6495   1108.02441
+2.6848   1113.98507
+2.7202   1120.06391
+2.7559   1126.28396
+2.7918   1132.61116
+2.8278   1139.04988
+2.8642   1145.62925
+2.9006   1152.30874
+2.9373   1159.13101
+2.9744   1166.11224
+3.0119   1173.24480
+3.0496   1180.53201
+3.0878   1187.98399
+3.1263   1195.59544
+3.1651   1203.36448
+3.2042   1211.28306
+3.2436   1219.38703
+3.2833   1227.63750
+3.3234   1236.07681
+3.3639   1244.70573
+3.4044   1253.43512
+3.4452   1262.34974
+3.4863   1271.42061
+3.5277   1280.68247
+3.5695   1290.14585
+3.6115   1299.77198
+3.6537   1309.58175
+3.6963   1319.57964
+3.7393   1329.78092
+3.7825   1340.16849
+3.8261   1350.77396
+3.8701   1361.59498
+3.9145   1372.62816
+3.9591   1383.83520
+4.0039   1395.24213
+4.0490   1406.84364
+4.0945   1418.67189
+4.1404   1430.72310
+4.1865   1442.97033
+4.2329   1455.45032
+4.2799   1468.19471
+4.3272   1481.16590
+4.3749   1494.37745
+4.4226   1507.72089
+4.4708   1521.31831
+4.5191   1535.08991
+4.5676   1549.06992
+4.6165   1563.26978
+4.6658   1577.74748
+4.7155   1592.43469
+4.7655   1607.36737
+4.8159   1622.52538
+4.8666   1637.91392
+4.9176   1653.52403
+4.9689   1669.32518
+5.0204   1685.34119
+5.0722   1701.54704
+5.1240   1717.90600
+5.1762   1734.49796
+5.2287   1751.31002
+5.2813   1768.24886
+5.3341   1785.40174
+5.3875   1802.79689
+5.4412   1820.39801
+5.4952   1838.18695
+5.5494   1856.05512
+5.6039   1874.10897
+5.6580   1892.03115
+5.7122   1910.02580
+5.7665   1928.06712
+5.8208   1946.11809
+5.8748   1964.07180
+5.9291   1982.11134
+5.9836   2000.20595
+6.0376   2018.10413
+6.0912   2035.72242
+6.1451   2053.35579
+6.1993   2070.92978
+6.2538   2088.51009
+6.3089   2106.12272
+6.3643   2123.73711
+6.4197   2141.20468
+6.4756   2158.70608
+6.5318   2176.21443
+6.5884   2193.70257
+6.6456   2211.24580
+6.7033   2228.84130
+6.7605   2246.16033
+6.8180   2263.45551
+6.8760   2280.77694
+6.9345   2298.11186
+6.9933   2315.44922
+7.0525   2332.78958
+7.1119   2350.05855
+7.1709   2367.11870
+7.2305   2384.22839
+7.2907   2401.39214
+7.3515   2418.60584
+7.4117   2435.55373
+7.4721   2452.44131
+7.5328   2469.32016
+7.5942   2486.25946
+7.6562   2503.25320
+7.7182   2520.16699
+7.7804   2536.99502
+7.8432   2553.88524
+7.9066   2570.84109
+7.9702   2587.72246
+8.0343   2604.63603
+8.0990   2621.60816
+8.1632   2638.31891
+8.2267   2654.77268
+8.2905   2671.18166
+8.3550   2687.65990
+8.4200   2704.15022
+8.4856   2720.70834
+8.5516   2737.25669
+8.6182   2753.84957
+8.6856   2770.50803
+8.7536   2787.22446
+8.8213   2803.76093
+8.8895   2820.30500
+8.9583   2836.89698
+9.0278   2853.54916
+9.0973   2870.08242
+9.1671   2886.56179
+9.2367   2902.91934
+9.3071   2919.32918
+9.3779   2935.73543
+9.4481   2951.88666
+9.5190   2968.10481
+9.5905   2984.33158
+9.6626   3000.61217
+9.7354   3016.91419
+9.8088   3033.24968
+9.8825   3049.55208
+9.9569   3065.88447
+10.0318  3082.23417
+10.1075  3098.61600
+10.1838  3115.02832
+10.2608  3131.47425
+10.3384  3147.92358
+10.4161  3164.28903
+10.4939  3180.56330
+10.5725  3196.88573
+10.6517  3213.21540
+10.7315  3229.54869
+10.8119  3245.87890
+10.8928  3262.20940
+10.9746  3278.59055
+11.0565  3294.87474
+11.1384  3311.04502
+11.2212  3327.25255
+11.3044  3343.43121
+11.3883  3359.63147
+11.4731  3375.87818
+11.5588  3392.16306
+11.6451  3408.45870
+11.7318  3424.68006
+11.8192  3440.91935
+11.9063  3456.96405
+11.9943  3473.05416
+12.0832  3489.18750
+12.1726  3505.26300
+12.2625  3521.32065
+12.3524  3537.23741
+12.4426  3553.08507
+12.5338  3568.95775
+12.6257  3584.84621
+12.7184  3600.72309
+12.8115  3616.53028
+12.9044  3632.18317
+12.9982  3647.85395
+13.0928  3663.52273
+13.1883  3679.19790
+13.2848  3694.90072
+13.3824  3710.63261
+13.4803  3726.28293
+13.5783  3741.80883
+13.6762  3757.17444
+13.7746  3772.46994
+13.8738  3787.77208
+13.9730  3802.91575
+14.0724  3817.95492
+14.1726  3832.96006
+14.2738  3847.98444
+14.3759  3863.00852
+14.4792  3878.04884
+14.5827  3892.96944
+14.6860  3907.71114
+14.7897  3922.37405
+14.8945  3937.03561
+15.0001  3951.67287
+15.1067  3966.28439
+15.2143  3980.88695
+15.3223  3995.38423
+15.4313  4009.85999
+15.5414  4024.32792
+15.6521  4038.70920
+15.7636  4053.04349
+15.8745  4067.14176
+15.9858  4081.12917
+16.0980  4095.06912
+16.2110  4108.94854
+16.3239  4122.65245
+16.4378  4136.32050
+16.5528  4149.96079
+16.6682  4163.47531
+16.7846  4176.94143
+16.9019  4190.33909
+17.0203  4203.70559
+17.1400  4217.03710
+17.2600  4230.23051
+17.3806  4243.31783
+17.5017  4256.27518
+17.6235  4269.13705
+17.7464  4281.94449
+17.8701  4294.64289
+17.9946  4307.24453
+18.1196  4319.71786
+18.2457  4332.12592
+18.3729  4344.44640
+18.5013  4356.69433
+18.6299  4368.76795
+18.7598  4380.77934
+18.8899  4392.61078
+19.0213  4404.37120
+19.1538  4416.03269
+19.2874  4427.58808
+19.4221  4439.03740
+19.5580  4450.38643
+19.6948  4461.60722
+19.8327  4472.70060
+19.9713  4483.64609
+20.1111  4494.47384
+20.2522  4505.18120
+20.3942  4515.74059
+20.5372  4526.15757
+20.6817  4536.46016
+20.8265  4546.55457
+20.9726  4556.51800
+21.1192  4566.28265
+21.2668  4575.88673
+21.4149  4585.28947
+21.5641  4594.53305
+21.7147  4603.62141
+21.8664  4612.53747
+22.0191  4621.27064
+22.1725  4629.80110
+22.3269  4638.13400
+22.4822  4646.27158
+22.6386  4654.21537
+22.7962  4661.96814
+22.9554  4669.53559
+23.1154  4676.88378
+23.2771  4684.04227
+23.4397  4690.97616
+23.6029  4697.66531
+23.7676  4704.13891
+23.9329  4710.36654
+24.0995  4716.35876
+24.2675  4722.12512
+24.4362  4727.62607
+24.6059  4732.87655
+24.7775  4737.89169
+24.9509  4742.65903
+25.1255  4747.16031
+25.3018  4751.39791
+25.4799  4755.36436
+25.6598  4759.05469
+25.8415  4762.45574
+26.0247  4765.55540
+26.2098  4768.35067
+26.3962  4770.82473
+26.5840  4772.97253
+26.7739  4774.79121
+26.9651  4776.26574
+27.1576  4777.38771
+27.3517  4778.15155
+Rocket + SimEventDetector overriding time step from 0.19770888053057384 to 0.07292831475371021 to accurately resolve upcoming event. Estimated occurence at: 27.657033448031477
+27.5476  4778.54871
+Rocket + SimEventDetector overriding time step from 0.07371658521006016 to 0.024394414626302475 to accurately resolve upcoming event. Estimated occurence at: 27.657160912594076
+27.6206  4778.60074
+Rocket + SimEventDetector overriding time step from 0.024662752208330804 to 0.008145216573398116 to accurately resolve upcoming event. Estimated occurence at: 27.657181530141024
+27.6450  4778.60655
+Rocket + SimEventDetector overriding time step from 0.008234776113608873 to 0.0027167628145704542 to accurately resolve upcoming event. Estimated occurence at: 27.657184066076177
+27.6531  4778.60720
+Rocket + SimEventDetector overriding time step from 0.0027466472053734804 to 0.001 to accurately resolve upcoming event. Estimated occurence at: 27.657184284601176
+27.6558  4778.60727
+Rocket + SimEventDetector overriding time step from 0.0010109999999970908 to 0.001 to accurately resolve upcoming event. Estimated occurence at: 27.65718430606575
+27.6568  4778.60728
+27.6578  4778.60728
+Simulation Complete
+
+Warning: The following default values were used in this simulation:
+Environment.AtmosphericPropertiesModel:      USStandardAtmosphere
+Environment.EarthModel:                      Flat
+Environment.LaunchSite.latitude:             0
+Environment.LaunchSite.longitude:            0
+FinSet.numFinSpanSlicesForIntegration:       10
+Motor.burnTimeAdjustFactor:                  1.0
+Motor.impulseAdjustFactor:                   1.0
+Rocket.Aero.surfaceRoughness:                0.000005
+Rocket.ControlSystem.MomentController.Type:  ScheduledGainPIDRocket
+SimControl.EndConditionValue:                -1
+SimControl.StageDropPaths.compute:           true
+SimControl.TimeStepAdaptation.PID.coefficients:-0.01 -0.001 0
+SimControl.TimeStepAdaptation.controller:    PID
+SimControl.TimeStepAdaptation.eventTimingAccuracy:0.001
+SimControl.TimeStepAdaptation.maxFactor:     1.5
+SimControl.TimeStepAdaptation.maxTimeStep:   30
+SimControl.TimeStepAdaptation.minFactor:     0.3
+SimControl.TimeStepAdaptation.minTimeStep:   0.0001
+SimControl.TimeStepAdaptation.targetError:   0.001
+Stage.separationDelay:                       0
+Stage.separationTriggerType:                 None
+Stage.separationTriggerValue:                0
+
+If this was not intended, override the default values by adding the above information to your simulation definition file.
+
+Writing log file: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Simulations\aneesh1_Run35\FirstStage_timeStepLog.csv
+Writing log file: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Simulations\aneesh1_Run35\FirstStage_derivativeEvaluationLog.csv
+Writing log file: C:\Users\aaron\anaconda3\envs\SOAR\lib\site-packages\MAPLEAF\Examples\Simulations\aneesh1_Run35\consoleOutput.txt

@@ -1,0 +1,38 @@
+# MAPLEAF v0.8.16
+# 19/01/2026 17:17:37
+# User: aaron
+# OS: Windows-10-10.0.26200-SP0
+
+Running Monte Carlo Simulation: 5 runs
+
+Monte Carlo Run #1
+Sampling scalar parameter: Rocket.Sustainer.Motor.impulseAdjustFactor, value: 1.047
+Sampling scalar parameter: Rocket.Sustainer.Motor.burnTimeAdjustFactor, value: 0.894
+
+Monte Carlo Run #2
+Sampling scalar parameter: Rocket.Sustainer.Motor.impulseAdjustFactor, value: 0.998
+Sampling scalar parameter: Rocket.Sustainer.Motor.burnTimeAdjustFactor, value: 1.093
+
+Monte Carlo Run #3
+Sampling scalar parameter: Rocket.Sustainer.Motor.impulseAdjustFactor, value: 1.055
+Sampling scalar parameter: Rocket.Sustainer.Motor.burnTimeAdjustFactor, value: 0.927
+
+Monte Carlo Run #4
+Sampling scalar parameter: Rocket.Sustainer.Motor.impulseAdjustFactor, value: 1.002
+Sampling scalar parameter: Rocket.Sustainer.Motor.burnTimeAdjustFactor, value: 0.930
+
+Monte Carlo Run #5
+Sampling scalar parameter: Rocket.Sustainer.Motor.impulseAdjustFactor, value: 1.030
+Sampling scalar parameter: Rocket.Sustainer.Motor.burnTimeAdjustFactor, value: 0.953
+
+Monte Carlo results:
+Apogees:
+Simulation #1: 80.34147667616166
+Simulation #2: 70.02409614422312
+Simulation #3: 80.931834682484
+Simulation #4: 73.5893963923667
+Simulation #5: 76.91980293745893
+
+Mean Apogee:            76.4
+Standard Deviation:      4.6
+
