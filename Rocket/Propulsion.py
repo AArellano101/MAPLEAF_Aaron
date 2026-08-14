@@ -25,6 +25,7 @@ class TabulatedMotor(RocketComponent):
 
     #### Init Functions ####
     def __init__(self, componentDictReader, rocket, stage):
+        print("Initializing motor component " + componentDictReader.getDictName())
         #TODO: Oxidizer and Fuel CG Locations should be defined relative to the motor location
         self.rocket = rocket
         self.stage = stage
@@ -125,6 +126,13 @@ class TabulatedMotor(RocketComponent):
 
             self.initialOxidizerWeight = integrateVal(oxFlowRate, self.initialOxidizerWeight, self.oxWeights)
             self.initialFuelWeight = integrateVal(fuelFlowRate, self.initialFuelWeight, self.fuelWeights)
+
+        self._oxFlowRate = oxFlowRate
+        self._fuelFlowRate = fuelFlowRate
+        self.flowRateIndex = 0
+
+
+        print(f"inside parse motor def. file {self._oxFlowRate}, {self._fuelFlowRate}")
 
     #### Operational Functions ####
     def getInertia(self, time, state):

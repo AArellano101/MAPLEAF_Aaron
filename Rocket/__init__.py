@@ -47,6 +47,7 @@ from .Propulsion import *
 from .sampleStatefulRocketComponent import *
 from .Recovery import *
 from .noseCone import *
+from .airbrakes import *
 
 from .RocketComponentFactory import * # Must be imported after the components above, the factory relies on them
 

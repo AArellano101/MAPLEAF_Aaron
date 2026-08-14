@@ -34,6 +34,7 @@ maxLogFileCacheSize = 10
 
 ### Plot data from log files ###
 def plotFromLogFiles(logFilePaths, plotDefinitionString, showPlot=True):
+    print("Plotting {} from log files {}".format(plotDefinitionString, logFilePaths))
     if logFilePaths == None:
         print("ERROR: can't plot {} - must log data to plot it".format(plotDefinitionString))
         return
@@ -49,7 +50,7 @@ def plotFromLogFiles(logFilePaths, plotDefinitionString, showPlot=True):
 
     # Create a figure and axes that all data will be plotted
     fig, ax = plt.subplots(figsize=(6,4))
-
+    print(columns)
     plottedCols = [] # Keep track of whether any data matching "col" has been found
     print("Plotting log columns containing '{}'".format(columns))
     for logFilePath in logFilePaths:
@@ -768,3 +769,73 @@ def getColorPalette(nColors=4):
     }
 
     return colorPaletteDict[nColors]
+def plotFlowRatesVsMach(logFilePaths, showPlot=True, eps=1e-12):
+    if logFilePaths is None:
+        print("ERROR: must provide logFilePaths")
+        return
+
+    fig, ax = plt.subplots(figsize=(6, 4))
+    plotted = False
+    did_ox = False
+    did_fuel = False
+
+    for logFilePath in logFilePaths:
+        data, names = getLoggedColumns(
+            logFilePath,
+            ["Mach", "OxFlowRate(kg/s)", "FuelFlowRate(kg/s)"],
+            columnsToExclude=[]
+        )
+
+        if "Mach" not in names or "OxFlowRate(kg/s)" not in names or "FuelFlowRate(kg/s)" not in names:
+            print(f"WARNING: Missing Mach/OxFlowRate/FuelFlowRate in {logFilePath}")
+            continue
+
+        mach = np.array(data[names.index("Mach")], dtype=float)
+        ox   = np.array(data[names.index("OxFlowRate(kg/s)")], dtype=float)
+        fuel = np.array(data[names.index("FuelFlowRate(kg/s)")], dtype=float)
+
+        if len(mach) == 0:
+            continue
+
+        burning_any = (np.abs(ox) > eps) | (np.abs(fuel) > eps)
+        if not np.any(burning_any):
+            continue
+
+        start = int(np.argmax(burning_any))  # first True
+        end = int(np.where(burning_any)[0][-1])  # last True
+
+        mach_b = mach[start:end+1]
+        ox_b   = ox[start:end+1]
+        fuel_b = fuel[start:end+1]
+
+        m_ox = mach_b[np.abs(ox_b) > eps]
+        y_ox = ox_b[np.abs(ox_b) > eps]
+
+        m_fu = mach_b[np.abs(fuel_b) > eps]
+        y_fu = fuel_b[np.abs(fuel_b) > eps]
+
+        if len(m_ox) > 0:
+            if not did_ox:
+                ax.scatter(m_ox, y_ox, s=6, alpha=0.7, label="OxFlowRate(kg/s)")
+                did_ox = True
+            else:
+                ax.scatter(m_ox, y_ox, s=6, alpha=0.7)
+
+        if len(m_fu) > 0:
+            if not did_fuel:
+                ax.scatter(m_fu, y_fu, s=6, alpha=0.7, label="FuelFlowRate(kg/s)")
+                did_fuel = True
+            else:
+                ax.scatter(m_fu, y_fu, s=6, alpha=0.7)
+
+        plotted = plotted or (len(m_ox) > 0) or (len(m_fu) > 0)
+
+    ax.set_xlabel("Mach")
+    ax.set_ylabel("Flow Rate (kg/s)")
+    ax.autoscale()
+    ax.legend(loc="best")
+
+    if not plotted:
+        print("ERROR: No valid (non-zero, during-burn) data plotted.")
+    elif showPlot:
+        plt.show()

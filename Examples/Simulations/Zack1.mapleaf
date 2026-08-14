@@ -6,7 +6,7 @@ SimControl{
     timeDiscretization RK45Adaptive
     timeStep 0.01 #sec
 
-    EndCondition Apogee
+    EndCondition Altitude
 	#EndConditionValue	300
 
     loggingLevel    2

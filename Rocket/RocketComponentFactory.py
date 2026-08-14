@@ -5,7 +5,7 @@ In charge of initializing rocket components. Add new components to `stringNameTo
 from MAPLEAF.IO import SubDictReader
 from MAPLEAF.Motion import Vector
 from MAPLEAF.Rocket import (
-    AeroDamping, AeroForce, BoatTail, BodyTube, FinSet, FixedForce, FixedMass,
+    AeroDamping, AeroForce, AirBrakes, BoatTail, BodyTube, FinSet, FixedForce, FixedMass,
     FractionalJetDamping, NoseCone, RecoverySystem, SampleStatefulComponent, TabulatedAeroForce,
     TabulatedInertia, TabulatedMotor, Transition)
 
@@ -14,6 +14,7 @@ __all__ = [ "stringNameToClassMap", "rocketComponentFactory", "initializeForceLo
 stringNameToClassMap = {
     "AeroDamping":          AeroDamping,
     "AeroForce":            AeroForce,
+    "AirBrakes":            AirBrakes,
     "BoatTail":             BoatTail,
     "Bodytube":             BodyTube,
     "FinSet":               FinSet,

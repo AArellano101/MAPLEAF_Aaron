@@ -274,6 +274,8 @@ class TabulatedAeroForce(AeroForce):
         self.Lref = componentDictReader.getFloat("Lref")
 
         coefficientTableFilePath = componentDictReader.getString("filePath")
+
+        print("Initializing TabulatedAeroForce component {} with coefficient table at {}".format(self.name, coefficientTableFilePath))
         self._loadCoefficients(coefficientTableFilePath)
 
     def _loadCoefficients(self, filePath):
@@ -343,6 +345,75 @@ class TabulatedAeroForce(AeroForce):
     def getAppliedForce(self, state, time, environment, rocketCG):
         aeroCoefficients = self._getAeroCoefficients(state, environment)
         return AeroFunctions.forceFromCoefficients(state, environment, *aeroCoefficients, self.position, self.Aref, self.Lref)
+
+class CalculatedAeroForce(AeroForce):
+    ''' A zero-inertia component with aerodynamic coefficients that are calculated according to one or more parameters '''
+
+    def __init__(self, componentDictReader, rocket, stage):
+        self.componentDictReader = componentDictReader
+        self.rocket = rocket
+        self.stage = stage
+        self.name = componentDictReader.getDictName()
+
+        self.position = componentDictReader.getVector("position")
+        self.Aref = componentDictReader.getFloat("Aref")
+        self.Lref = componentDictReader.getFloat("Lref")
+
+        coefficientTableFilePath = componentDictReader.getString("filePath")
+        self._loadCoefficients(coefficientTableFilePath)
+
+    def _loadCoefficients(self, filePath):
+        # Load first row to figure out what the columns mean
+        with open(filePath) as f:
+            columnNames = f.readline().strip().split(',')
+
+        # Get functions that calculate the parameters used for interpolation
+        # All these 'key'/parameter columns are expected to come before 'value' columns to be interpolated over
+        self.parameterFunctions = []
+        i = 0
+        while i < len(columnNames):
+            col = columnNames[i]
+            if col in AeroParameters.stringToAeroFunctionMap:
+                self.parameterFunctions.append(AeroParameters.stringToAeroFunctionMap[col])
+            else:
+                break
+            i += 1
+
+        # Continue parsing column names - aero coefficient names now            
+        # This is the ordering expected by AeroFunctions.forceFromCoefficients
+        aeroCoeffStrings = [ "CD", "CL", "CMx", "CMy", "CMz" ]
+        self.aeroCoeffIndices = [] # Provides mapping between value column position in interpolation table & position in output aero coefficient list (ordered like aeroCoeffStrings above)
+        while i < len(columnNames):
+            coeff = columnNames[i]
+
+            if coeff in aeroCoeffStrings:
+                self.aeroCoeffIndices.append(aeroCoeffStrings.index(coeff))
+                
+            else:
+                raise ValueError("ERROR: One of the following columns: {} did not match any of the expected columns names: Keys: {}, values: {}. \
+                    Or was in the wrong order. All key columns must come BEFORE value columns.".format(columnNames, AeroParameters.stringToAeroFunctionMap.keys(), aeroCoeffStrings))
+            i += 1
+
+        # Load the data table to be interpolated
+        dataTable = np.loadtxt(filePath, delimiter=',', skiprows=1)
+
+        nKeyCols = len(self.parameterFunctions)
+        keys = dataTable[:, 0:nKeyCols]
+        aeroCoefficients = dataTable[:, nKeyCols:]
+
+        if nKeyCols > 1:
+            # Create n-dimensional interpolation function for aero coefficients
+            self._interpAeroCoefficients =  NoNaNLinearNDInterpolator(keys, aeroCoefficients, filePath)
+        else:
+            # Save to use with MAPLEAF.Motion.linInterp
+            self.keys = [ key[0] for key in keys ]
+            self.values = aeroCoefficients
+
+    def _getAeroCoefficients(self, state, environment):
+        pass
+
+    def getAppliedForce(self, state, time, environment, rocketCG):
+        pass
 
 class TabulatedInertia(RocketComponent):
     ''' A zero-force component with time-varying tabulated inertia '''

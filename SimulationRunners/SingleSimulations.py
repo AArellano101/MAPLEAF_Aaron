@@ -155,7 +155,7 @@ class Simulation():
         print("Simulation Complete")
 
         logFilePaths = self._postProcess(simDefinition)
-
+        
         return self.stageFlightPaths, logFilePaths
 
     #### Pre-sim ####
@@ -345,7 +345,6 @@ class Simulation():
         # Print these out after logging to avoid including the log/plot keys in the unused keys
         # #TODO: Add exceptions for these keys, move this line to before logging so that it's output is also included in the simulation log
         simDefinition.printUnusedKeys()
-
         return logFilePaths
 
     def _logSimulationResults(self, simDefinition):
@@ -394,8 +393,11 @@ class Simulation():
 
     def _plotSimulationResults(self, rocketStages, simDefinition, flights, logFilePaths):
         ''' Plot simulation results (as/if specified in sim definition) '''
-
+        print("Plotting results")
         plotsToMake = simDefinition.getValue("SimControl.plot").split()
+        
+        plotsToMake.append("StaticMargin")
+        plotsToMake.append("Mass(kg)")
 
         if plotsToMake != ["None"]:
 
@@ -419,7 +421,14 @@ class Simulation():
 
             # Plot all other columns from log files
             for plotDefinitionString in plotsToMake:
+                # Plot log files with time on x-axis, and the specified column on the y-axis
                 Plotting.plotFromLogFiles(logFilePaths, plotDefinitionString)
+
+            # Plot static margin vs. Mach
+            # Hardcoded for now, unsure how to include in plotsToMake 
+            if "FlowRatesvsMach" in plotsToMake or True:
+                Plotting.plotFlowRatesVsMach(logFilePaths)
+
 
 def runSimulation(simDefinitionFilePath=None, simDefinition=None, silent=False):
     sim = Simulation(simDefinitionFilePath, simDefinition, silent)

@@ -8,6 +8,7 @@ New instances of `Rocket` are created by `MAPLEAF.SimulationRunners.Simulation` 
 
 import math
 import os
+from time import time
 
 import matplotlib.pyplot as plt
 from MAPLEAF.ENV import Environment, EnvironmentalConditions
@@ -22,6 +23,7 @@ from MAPLEAF.Rocket import (AeroFunctions, BoatTail, BodyComponent,
                             PlanarInterface, SimEventDetector, Stage,
                             initializeForceLogging)
 from MAPLEAF.Rocket.CompositeObject import CompositeObject
+from numpy import rint
 
 __all__ = [ "Rocket" ]
 
@@ -193,6 +195,12 @@ class Rocket(CompositeObject):
             self.derivativeEvaluationLog.addColumn("AeroM(Nm)", zeroVector)
             self.derivativeEvaluationLog.addColumn("GravityF(N)", zeroVector)
             self.derivativeEvaluationLog.addColumn("TotalF(N)", zeroVector)
+
+            self.derivativeEvaluationLog.addColumn("StaticMargin", 0)
+
+            self.derivativeEvaluationLog.addColumn("OxFlowRate(kg/s)", 0.0)
+            self.derivativeEvaluationLog.addColumn("FuelFlowRate(kg/s)", 0.0)
+
         
         #### Init Components ####
         self._createStages()
@@ -604,10 +612,43 @@ class Rocket(CompositeObject):
 
             CPZ = AeroFunctions._getCPZ(componentForces)            
             self.derivativeEvaluationLog.logValue("CPZ(m)", CPZ)
+            static_margin_cal = (CPZ - rocketInertia.CG.Z) / self.maxDiameter
+            self.derivativeEvaluationLog.logValue("StaticMargin", static_margin_cal)
+
+
             self.derivativeEvaluationLog.logValue("AeroF(N)", componentForces.force)
             self.derivativeEvaluationLog.logValue("AeroM(Nm)", componentForces.moment)
             self.derivativeEvaluationLog.logValue("GravityF(N)", gravityForce.force)
             self.derivativeEvaluationLog.logValue("TotalF(N)", totalForce.force)
+
+
+            stage1 = None
+            for s in self.stages:
+                if s.stageNumber == 1:
+                    stage1 = s
+                    break
+
+            if stage1 is not None and stage1.motor is not None:
+                m = stage1.motor
+                t = time - m.ignitionTime  # seconds since ignition
+
+                ox = 0.0
+                fuel = 0.0
+
+                if 0.0 <= t <= m.times[-1]:
+                    # Find index of last motor time <= t
+                    idx = 0
+                    while idx + 1 < len(m.times) and m.times[idx + 1] <= t:
+                        idx += 1
+
+                    ox = m._oxFlowRate[idx]
+                    fuel = m._fuelFlowRate[idx]
+
+                self.derivativeEvaluationLog.logValue("OxFlowRate(kg/s)", ox)
+                self.derivativeEvaluationLog.logValue("FuelFlowRate(kg/s)", fuel)
+
+                
+
 
         return totalForce
     
@@ -667,7 +708,7 @@ class Rocket(CompositeObject):
         '''
         # Stop the rocket from sliding off the bottom of the launch rail
         self.rigidBody.state = self.environment.applyLaunchRailMotionConstraints(self.rigidBody.state, self.rigidBody.time)
-        
+
         # Trigger any events that occurred during the last time step
         estimatedTimeToNextEvent, accuratePrediction = self.simEventDetector.triggerEvents()
 
@@ -684,7 +725,7 @@ class Rocket(CompositeObject):
                 estimatedOccurenceTime = self.rigidBody.time + estimatedTimeToNextEvent
                 print("Rocket + SimEventDetector overriding time step from {} to {} to accurately resolve upcoming event. Estimated occurence at: {}".format(dt, newDt, estimatedOccurenceTime))
                 dt = newDt
-                
+
         self._runControlSystem()
         self._logState()
 
